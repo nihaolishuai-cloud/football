@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 深邃战术暗夜底色 -->
+    <path
+        android:fillColor="#091520"
+        android:pathData="M0,0h108v108h-108z" />
+
+    <!-- 外围球探雷达环 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#10B981"
+        android:strokeAlpha="0.35"
+        android:strokeWidth="2.4"
+        android:pathData="M54,14 A40,40 0 1,1 53.99,14 Z" />
+
+    <!-- 内层战术盾形五边形 -->
+    <path
+        android:fillColor="#10B981"
+        android:fillAlpha="0.18"
+        android:strokeColor="#10B981"
+        android:strokeWidth="3.2"
+        android:strokeLineJoin="round"
+        android:pathData="M54,22 L84,41 L73,77 L35,77 L24,41 Z" />
+
+    <!-- 电光青内部菱形高光 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#06B6D4"
+        android:strokeAlpha="0.7"
+        android:strokeWidth="1.8"
+        android:pathData="M54,29 L76,43 L68,71 L40,71 L32,43 Z" />
+
+    <!-- 矢量字母 U -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M31,45 L31,58 C31,62.5 34.5,65 38.5,65 C42.5,65 46,62.5 46,58 L46,45" />
+
+    <!-- 矢量数字 2 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#34D399"
+        android:strokeWidth="4.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M52,48 C52,45 55,44 58.5,44 C62,44 64.5,46 64.5,49 C64.5,52.5 60,55.5 52,64.5 L65,64.5" />
+
+    <!-- 矢量数字 5 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="4.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M80.5,44.5 L71,44.5 L70.2,53.5 C71.8,52.2 74,51.8 76.2,52.2 C79.5,52.8 81.5,55.4 81.2,58.8 C80.9,62.4 78.2,64.8 74.5,64.8 C72,64.8 70.2,63.8 69.2,62.5" />
+</vector>

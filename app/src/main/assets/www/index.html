@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d13" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>PitchPulse U25 — 全球25岁以下足球运动员球探数据与潜力预算系统</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 左侧桌面级导航栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34">
+            <rect width="40" height="40" rx="10" fill="url(#bgrad)"/>
+            <defs>
+              <linearGradient id="bgrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <polygon points="20,6 33,15 28,31 12,31 7,15" fill="none" stroke="#081318" stroke-width="2.4"/>
+            <text x="20" y="23.5" text-anchor="middle" font-size="11" font-weight="900" fill="#081318" font-family="Segoe UI, sans-serif">U25</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">PitchPulse <span>U25</span></div>
+          <div class="brand-sub">全球球探与潜力预算台</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="主工作区">
+        <div class="nav-label">核心工作区</div>
+        <button class="nav-item active" data-view="players">
+          <span class="nav-icon">⚽</span>
+          <span class="nav-text">全球球员数据库</span>
+          <span class="nav-badge" id="badge-players">0</span>
+        </button>
+        <button class="nav-item" data-view="clubs">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-text">按球队分类检索</span>
+          <span class="nav-badge" id="badge-clubs">0</span>
+        </button>
+        <button class="nav-item" data-view="ages">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">按年龄梯队检索</span>
+          <span class="nav-badge">16–24</span>
+        </button>
+        <button class="nav-item" data-view="compare">
+          <span class="nav-icon">⚖️</span>
+          <span class="nav-text">双人球探对比台</span>
+          <span class="nav-badge" id="badge-compare">2</span>
+        </button>
+        <button class="nav-item" data-view="budget">
+          <span class="nav-icon">💰</span>
+          <span class="nav-text">潜力预算引援池</span>
+          <span class="nav-badge accent" id="badge-shortlist">0</span>
+        </button>
+        <button class="nav-item" data-view="live">
+          <span class="nav-icon">🌐</span>
+          <span class="nav-text">实时数据中心</span>
+          <span class="nav-badge live-badge-nav" id="badge-live">LIVE</span>
+        </button>
+      </nav>
+
+      <div class="nav-group">
+        <div class="nav-label">球探快捷榜单</div>
+        <button class="shortcut-btn" data-preset="splus">
+          <span class="dot gold"></span> S+ 世代级天才
+        </button>
+        <button class="shortcut-btn" data-preset="u18">
+          <span class="dot emerald"></span> U18 超级神童 (≤18岁)
+        </button>
+        <button class="shortcut-btn" data-preset="value">
+          <span class="dot cyan"></span> 高ROI 性价比捡漏
+        </button>
+        <button class="shortcut-btn" data-preset="hot">
+          <span class="dot rose"></span> 近期5场火热状态
+        </button>
+        <button class="shortcut-btn" data-preset="china">
+          <span class="dot red"></span> 中国 U25 潜力新星
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-primary btn-block" id="btn-open-add">
+          <span>＋</span> 录入新 U25 球员
+        </button>
+        <div class="footer-tools">
+          <button class="btn btn-ghost btn-sm" id="btn-export-csv" title="导出当前筛选球员为 CSV 表格">导出CSV</button>
+          <button class="btn btn-ghost btn-sm" id="btn-export-json" title="备份全部自定义数据">备份</button>
+          <button class="btn btn-ghost btn-sm" id="btn-import-json" title="导入 JSON 备份">导入</button>
+          <input type="file" id="file-import-json" accept=".json" hidden />
+        </div>
+        <div class="status-row">
+          <span class="sync-indicator" id="sync-status">
+            <span class="pulse-dot"></span> 初始化中...
+          </span>
+          <button class="icon-btn" id="btn-theme-toggle" title="切换深色/浅色主题">☀️</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区域 -->
+    <div class="main-wrap">
+      <!-- 顶部全局命令与检索栏 -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="btn-mobile-menu" aria-label="展开菜单">☰</button>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="global-search"
+              placeholder="搜索全球U25球员：姓名、球队、国籍、联赛、球风（按 / 快速聚焦）..."
+              autocomplete="off"
+            />
+            <button class="search-clear" id="btn-clear-search" title="清空搜索" hidden>✕</button>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="season-pill">
+            <span class="live-tag" id="topbar-live-tag">● LIVE 实况引擎</span>
+            <span class="date-tag" id="topbar-date-tag">动态基准 · 严格 &lt;25岁</span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btn-topbar-live-sync" title="打开实时数据中心或立即同步最新球员资料">🔄 实时更新</button>
+          <button class="btn btn-outline btn-sm" id="btn-reset-filters">重置筛选</button>
+        </div>
+      </header>
+
+      <!-- 主视图动态挂载区 -->
+      <main class="content" id="main-content">
+        <!-- 由 app.js 动态渲染 -->
+      </main>
+    </div>
+  </div>
+
+  <!-- 球员深度球探报告 Modal -->
+  <div class="modal-backdrop" id="player-modal" hidden>
+    <div class="modal-dialog modal-xl" role="dialog" aria-modal="true" aria-labelledby="modal-player-title">
+      <div id="player-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 录入新球员 Modal -->
+  <div class="modal-backdrop" id="add-modal" hidden>
+    <div class="modal-dialog modal-md" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="add-modal-title">录入新 U25 球员档案</h2>
+          <p class="muted">系统将自动校验年龄严格小于 25 岁，并实时生成未来 5 年潜力与转会预算模型</p>
+        </div>
+        <button class="icon-btn" id="btn-close-add" aria-label="关闭">✕</button>
+      </div>
+      <form id="add-player-form" class="form-grid">
+        <div class="form-field">
+          <label>中文姓名 *</label>
+          <input type="text" name="name" required placeholder="例如：王钰栋" />
+        </div>
+        <div class="form-field">
+          <label>英文/常用名 *</label>
+          <input type="text" name="en" required placeholder="例如：Wang Yudong" />
+        </div>
+        <div class="form-field">
+          <label>出生日期 * (需 ≥ 2002-01-01)</label>
+          <input type="date" name="dob" required min="2002-01-01" max="2011-12-31" value="2006-05-15" />
+        </div>
+        <div class="form-field">
+          <label>所属球队 *</label>
+          <input type="text" name="club" list="club-datalist" required placeholder="输入或选择球队" />
+          <datalist id="club-datalist"></datalist>
+        </div>
+        <div class="form-field">
+          <label>联赛 *</label>
+          <input type="text" name="league" required placeholder="例如：英超 / 中超 / 巴甲" value="英超" />
+        </div>
+        <div class="form-field">
+          <label>所属大洲 *</label>
+          <select name="continent">
+            <option value="欧洲">欧洲</option>
+            <option value="南美洲">南美洲</option>
+            <option value="亚洲">亚洲</option>
+            <option value="非洲">非洲</option>
+            <option value="北美洲">北美洲</option>
+            <option value="大洋洲">大洋洲</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>国籍 *</label>
+          <input type="text" name="nat" required placeholder="例如：中国 / 巴西" value="中国" />
+        </div>
+        <div class="form-field">
+          <label>场上位置 *</label>
+          <select name="posGroup">
+            <option value="FWD">前锋 (FWD / ST)</option>
+            <option value="WNG" selected>边锋 (WNG / LW-RW)</option>
+            <option value="MID">中场 (MID / CAM-CM-CDM)</option>
+            <option value="DEF">后卫 (DEF / CB-LB-RB)</option>
+            <option value="GK">门将 (GK)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>具体位置标签</label>
+          <input type="text" name="pos" value="LW" placeholder="如 ST / RW / CAM / CB" />
+        </div>
+        <div class="form-field">
+          <label>惯用脚</label>
+          <select name="foot">
+            <option value="右脚">右脚</option>
+            <option value="左脚">左脚</option>
+            <option value="双足">双足</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>当前能力 CA (50–95)</label>
+          <input type="number" name="ca" min="50" max="95" value="75" required />
+        </div>
+        <div class="form-field">
+          <label>潜力上限 PA (60–99)</label>
+          <input type="number" name="pa" min="60" max="99" value="88" required />
+        </div>
+        <div class="form-field">
+          <label>当前参考身价 (€M)</label>
+          <input type="number" name="marketValue" min="0.5" max="250" step="0.5" value="15" required />
+        </div>
+        <div class="form-field">
+          <label>当前周薪 (€K/周)</label>
+          <input type="number" name="weeklyWageK" min="1" max="500" value="25" required />
+        </div>
+        <div class="form-field">
+          <label>本季进球 / 助攻 (如 8,5)</label>
+          <input type="text" name="ga" value="7,5" placeholder="进球,助攻" />
+        </div>
+        <div class="form-field">
+          <label>合同到期年份</label>
+          <input type="number" name="contract" min="2027" max="2035" value="2029" />
+        </div>
+        <div class="form-field form-span-2">
+          <label>球风模板与球探简评</label>
+          <textarea name="scoutNote" rows="2" placeholder="描述技术特点、成长空间及转会预期..."></textarea>
+        </div>
+        <div class="form-error form-span-2" id="add-form-error" hidden></div>
+        <div class="form-actions form-span-2">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-add">取消</button>
+          <button type="submit" class="btn btn-primary">保存并生成潜力预算模型</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 移动端侧边栏遮罩 -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <!-- 安卓 / 手机端原生底部导航栏 -->
+  <nav class="mobile-bottom-nav" aria-label="手机底部导航">
+    <button class="mb-tab active" data-view="players">
+      <span class="mb-ico">⚽</span>
+      <span class="mb-lbl">球员</span>
+    </button>
+    <button class="mb-tab" data-view="clubs">
+      <span class="mb-ico">🛡️</span>
+      <span class="mb-lbl">球队</span>
+    </button>
+    <button class="mb-tab" data-view="ages">
+      <span class="mb-ico">📊</span>
+      <span class="mb-lbl">年龄</span>
+    </button>
+    <button class="mb-tab" data-view="budget">
+      <span class="mb-ico">💰</span>
+      <span class="mb-lbl">预算</span>
+      <span class="mb-badge" id="mb-badge-shortlist">0</span>
+    </button>
+    <button class="mb-tab" data-view="live">
+      <span class="mb-ico">🌐</span>
+      <span class="mb-lbl">实况</span>
+      <span class="mb-live-dot"></span>
+    </button>
+  </nav>
+
+  <!-- Toast 轻提示 -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/players-data.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/live-sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
